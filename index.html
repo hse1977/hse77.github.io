@@ -6,6 +6,27 @@
   <meta name="description" content="HSE Knowledge Hub provides practical Health, Safety and Environmental knowledge, workplace safety awareness and useful HSE resources.">
   <title>HSE Knowledge Hub | Learn. Prevent. Protect.</title>
 
+.article-search {
+  margin: 20px 0 30px;
+  text-align: center;
+}
+
+.article-search input {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.article-search input:focus {
+  border-color: #198754;
+  box-shadow: 0 0 5px rgba(25, 135, 84, 0.3);
+}
+
   <style>
     :root {
       --green: #087f5b;
@@ -564,6 +585,15 @@
         </p>
       </div>
 
+<div class="article-search">
+  <input
+    type="text"
+    id="articleSearch"
+    placeholder="🔍 Search HSE articles..."
+    onkeyup="searchArticles()"
+  >
+</div>
+
       <div class="articles">
 
 <a href="ppe-one-size-fit-all.html" class="article-card">
@@ -678,6 +708,19 @@
 
   </div>
 </footer>
+
+<script>
+function searchArticles() {
+  const input = document.getElementById("articleSearch");
+  const filter = input.value.toLowerCase();
+  const articles = document.querySelectorAll(".article-card");
+
+  articles.forEach(article => {
+    const text = article.textContent.toLowerCase();
+    article.style.display = text.includes(filter) ? "" : "none";
+  });
+}
+</script>
 
 </body>
 </html>
